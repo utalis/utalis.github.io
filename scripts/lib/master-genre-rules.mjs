@@ -13,7 +13,37 @@ import { GENRE_VERIFIED_PHASE5, GENRE_CORRECTIONS_PHASE5 } from '../data/genre-v
 import { IDOL_SONG_KEYS } from '../data/idol-songs.mjs';
 import { GENRE_BY_SONG_KEY } from '../data/genre-by-song-key.mjs';
 
-export const MASTER_GENRE_LABELS = ['J-POP', 'アニソン', 'ボカロ', 'アイドル曲', '洋楽', '演歌', 'その他'];
+// カタログの歌唱名義で照合する。従来のジャンルとの併用を許可。
+// 旧表記もデータのまま照合し、保存済みリストの曲キーは変更しない。
+const EXTRA_GENRE_ARTISTS = {
+  'K-POP': new Set([
+    'BIGBANG', 'D-LITE(from BIGBANG)', 'TWICE', 'BoA',
+    'KyoungSeo', 'UNIS',
+  ]),
+  'VTuber': new Set([
+    '湊あくあ', 'にじさんじ', 'にじさんじ〔ChiroNoiR(叶、葛葉)〕', '猫又おかゆ',
+    '星街すいせい', '宝鐘マリン', '不破湊', 'ROF-MAO',
+    '甲斐田晴', 'しぐれうい', 'いずれ菖蒲か杜若', 'HoneyWorks feat.星川サラ',
+    'カグラナナ', 'ぼっちぼろまる',
+  ]),
+  '歌い手': new Set([
+    'Ado', 'jon-YAKITORY feat. Ado', 'Eve', 'まふまふ',
+    'After the Rain [そらる×まふまふ]', '天月-あまつき-', 'ウォルピスカーター', '96猫',
+    'Gero', 'ぱなまん', 'めいちゃん', 'いれいす',
+    'すとぷり', 'ころん', '莉犬', '浦島板田船',
+    '超学生', 'EVO+', '夏代孝明', 'まじ娘',
+    'majiko', 'ナノ', 'れをる', '吉乃',
+    'シユイ', '9Lana', 'Akie秋絵', 'リリぴ',
+    'HoneyWorks feat.kotoha', 'yama', 'ロクデナシ', 'Royal Scandal',
+    'P丸様。', 'やなぎなぎ', '佐香智久',
+  ]),
+};
+
+export function additionalGenresForArtist(artist) {
+  return Object.keys(EXTRA_GENRE_ARTISTS).filter(label => EXTRA_GENRE_ARTISTS[label].has(artist));
+}
+
+export const MASTER_GENRE_LABELS = ['J-POP', 'アニソン', 'ボカロ', 'アイドル曲', 'K-POP', 'VTuber', '歌い手', '洋楽', '演歌', 'その他'];
 
 /** VOCALOID P名義でカタログ上すべてボカロ扱いできるアーティスト（本人歌唱曲は曲単位で除外） */
 export const VOCALOID_ONLY_ARTISTS = new Set([
@@ -338,6 +368,7 @@ export function classifySongGenres(song) {
   const base = classifyBaseGenres(song);
   const genres = enrichWithJPop(song, base);
   if (IDOL_SONG_KEYS.has(song.a + '\u0001' + song.t)) genres.push('アイドル曲');
+  genres.push(...additionalGenresForArtist(song.a));
   return normalizeGenreList(genres);
 }
 

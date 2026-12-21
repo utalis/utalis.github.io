@@ -28,7 +28,7 @@ const HP_MAX_SONGS = 5000;
 const HP_MAX_TEXT_LEN = 200;
 const HP_FEED_SCHEMA_VERSION = 1;
 // Utaemo のマスター曲データが使う標準ジャンル。これ以外の値は公開データに載せない。
-const HP_GENRES = ['J-POP', 'アニソン', 'ボカロ', 'アイドル曲', '洋楽', '演歌', 'その他'];
+const HP_GENRES = ['J-POP', 'アニソン', 'ボカロ', 'アイドル曲', 'K-POP', 'VTuber', '歌い手', '洋楽', '演歌', 'その他'];
 // HPに公開してよい曲マーク(おはこ/お気に入り/練習中)。この順で保存する。タグ・メモは公開しない。
 const HP_MARKS = ['signature', 'favorite', 'learning'];
 // HP の読み込みコード(別オリジン)から認証情報なしで読む公開フィード専用。他のAPIには適用しない。

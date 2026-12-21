@@ -23,19 +23,19 @@ function fail(msg, detail) {
 
 function unitTests() {
   const batch = getCurrentBatch();
-  if (batch.songs.length === 53) ok('抽出53曲（重複なし）');
+  if (batch.songs.length === 72) ok('抽出72曲（重複なし）');
   else fail('曲数', String(batch.songs.length));
 
   const titles = batch.songs.map((s) => `${s.artist}|${s.title}`);
-  if (new Set(titles).size === 53) ok('重複除外後53曲');
+  if (new Set(titles).size === 72) ok('重複除外後72曲');
   else fail('重複あり', String(new Set(titles).size));
 
   const songs = parseMasterSongsFromIndexHtml(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'));
-  if (songs.length === 2120) ok('MASTER_SONGS 2120曲');
+  if (songs.length === 2192) ok('MASTER_SONGS 2192曲');
   else fail('MASTER_SONGS曲数', String(songs.length));
 
   const report = runBatchMatchReport(songs);
-  if (report.registered.length === 53) ok(`登録済み ${report.registered.length}件`);
+  if (report.registered.length === 72) ok(`登録済み ${report.registered.length}件`);
   else fail('登録済み', String(report.registered.length));
   if (report.unregistered.length === 0) ok('未登録0件');
   else fail('未登録', String(report.unregistered.length));
@@ -43,7 +43,7 @@ function unitTests() {
   else fail('要確認', String(report.needsReview.length));
 
   const lookup = buildNewBatchLookup(songs, [getCurrentBatch()]);
-  if (Object.keys(lookup).length === 53) ok('lookup 53キー');
+  if (Object.keys(lookup).length === 72) ok('lookup 72キー');
   else fail('lookup keys', String(Object.keys(lookup).length));
 
   const html404 = fs.readFileSync(path.join(ROOT, '404.html'), 'utf8');
@@ -76,7 +76,7 @@ function buildViewerFixture(name, { songs, songMeta = {} }) {
 }
 
 async function uiTests(browser) {
-  // Editor: 新着フィルタで34曲
+  // Editor: 新着フィルタで72曲
   {
     const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
     const errors = [];
@@ -92,8 +92,8 @@ async function uiTests(browser) {
     });
     await page.waitForTimeout(200);
     const meta = await page.locator('#resultMeta').textContent();
-    if (meta.includes('53曲')) ok(`編集: 新着フィルタ ${meta}`);
-    else fail('編集: 新着53曲', meta);
+    if (meta.includes('72曲')) ok(`編集: 新着フィルタ ${meta}`);
+    else fail('編集: 新着72曲', meta);
     const h = await page.locator('#narrowFilterRow .chip', { hasText: '新着' }).evaluate((el) => el.offsetHeight);
     if (h >= 34) ok(`編集: 新着chip 高さ ${h}px`);
     else fail('編集: 新着chip タップ領域', String(h));
@@ -106,8 +106,8 @@ async function uiTests(browser) {
   {
     const url = buildViewerFixture('viewer', {
       songs: [
-        { k: 'み', y: 'みせすぐりーんあっぷる', a: 'Mrs. GREEN APPLE', t: 'CHEERS' },
-        { k: 'お', y: 'おふぃしゃるひげだんでぃずむ', a: 'Official髭男dism', t: 'Same Blue' },
+        { k: 'み', y: 'みせすぐりーんあっぷる', a: 'Mrs. GREEN APPLE', t: 'コロンブス' },
+        { k: 'ま', y: 'まつばらみき', a: '松原みき', t: '真夜中のドア' },
         { k: 'あ', y: 'あいこ', a: 'aiko', t: 'カブトムシ' },
       ],
     });
@@ -133,8 +133,8 @@ async function uiTests(browser) {
   {
     const url = buildViewerFixture('genre-and', {
       songs: [
-        { k: 'よ', y: 'よるしか', a: 'ヨルシカ', t: 'DARMA GRAND PRIX' },
-        { k: 'ぼ', y: 'ぼかろ', a: 'cosMo@暴走P', t: '初音ミクの暴走' },
+        { k: 'あ', y: 'あいこ', a: 'aiko', t: 'ふれていたい' },
+        { k: 'て', y: 'てにをは', a: 'てにをは', t: 'ザムザ' },
       ],
     });
     const page = await browser.newPage({ viewport: { width: 430, height: 800 } });
@@ -164,7 +164,7 @@ async function uiTests(browser) {
 
   for (const w of [320, 1280]) {
     const url = buildViewerFixture(`vp-${w}`, {
-      songs: [{ k: 'み', y: 'みせすぐりーんあっぷる', a: 'Mrs. GREEN APPLE', t: 'CHEERS' }],
+      songs: [{ k: 'み', y: 'みせすぐりーんあっぷる', a: 'Mrs. GREEN APPLE', t: 'コロンブス' }],
     });
     const page = await browser.newPage({ viewport: { width: w, height: 800 } });
     await page.goto(url, { waitUntil: 'domcontentloaded' });
