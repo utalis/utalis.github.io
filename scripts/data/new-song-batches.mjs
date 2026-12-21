@@ -1,3 +1,4 @@
+import { EMOKARA_20261221 } from './emokara-2026-12-21.mjs';
 import { EMOKARA_20261126 } from './emokara-2026-11-26.mjs';
 
 /**
@@ -10,7 +11,7 @@ import { EMOKARA_20261126 } from './emokara-2026-11-26.mjs';
  */
 
 /** @type {string} 現在の新着バッチ ID */
-export const CURRENT_NEW_BATCH = 'batch-2026-emokara-05';
+export const CURRENT_NEW_BATCH = 'batch-2026-emokara-06';
 
 /**
  * @typedef {{ title: string, artist: string, titleNeedsReview?: boolean, note?: string }} BatchSongEntry
@@ -228,6 +229,12 @@ export const NEW_SONG_BATCHES = [
     label: 'エモカラ新着（2026-11-26 真君リスト）',
     source: 'notion-shinkun-r8.11.26',
     songs: EMOKARA_20261126.map((s) => ({ title: s.t, artist: s.a })),
+  },
+  {
+    id: 'batch-2026-emokara-06',
+    label: 'エモカラ新着（2026-12-21）',
+    source: 'emokara-screenshots-2026-12-21',
+    songs: EMOKARA_20261221.map((s) => ({ title: s.t, artist: s.a })),
   },
 ];
 
